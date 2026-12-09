@@ -127,8 +127,8 @@ powershell -ExecutionPolicy Bypass -File .\scripts\arrange-monitors.ps1 -Monitor
 本仓库**不打包任何第三方源码或二进制文件**，所有上游组件均由 `install.ps1` 从官方源实时安装：
 
 - [MCP-SuperAssistant / `@srbhptl39/mcp-superassistant-proxy`](https://github.com/srbhptl39/MCP-SuperAssistant) — MIT License
-- [MCP-SuperAssistant-G](https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G) *（面向 Gemini Web 强化的 Chrome 扩展分支）* — MIT License
+- [MCP-SuperAssistant-G](https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G) *（可选，面向 Gemini Web 强化的 Chrome 扩展分支，由用户自行安装）* — GPL-3.0 License
 - [`@modelcontextprotocol/server-filesystem`](https://github.com/modelcontextprotocol/servers) — MIT License
 - [`@playwright/mcp`](https://github.com/microsoft/playwright-mcp) — Apache-2.0 License
 - [`context-mode`](https://www.npmjs.com/package/context-mode) — MIT License
-- [`blender-mcp`](https://github.com/ahujasid/blender-mcp) *（可选）* — MIT License
+- [`blender-mcp` / `mcp-for-blender`](https://github.com/ahujasid/mcp-for-blender) *（可选，由用户自行安装）* — GPL-3.0 License

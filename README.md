@@ -149,8 +149,8 @@ gemini-sidecar-mcp/
 This repository does **not** bundle any third-party source code or binaries. `install.ps1` fetches official upstream packages directly:
 
 - [MCP-SuperAssistant / `@srbhptl39/mcp-superassistant-proxy`](https://github.com/srbhptl39/MCP-SuperAssistant) — MIT License
-- [MCP-SuperAssistant-G](https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G) *(Gemini-focused Chrome extension fork)* — MIT License
+- [MCP-SuperAssistant-G](https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G) *(optional Gemini-focused Chrome extension fork, installed separately by user)* — GPL-3.0 License
 - [`@modelcontextprotocol/server-filesystem`](https://github.com/modelcontextprotocol/servers) — MIT License
 - [`@playwright/mcp`](https://github.com/microsoft/playwright-mcp) — Apache-2.0 License
 - [`context-mode`](https://www.npmjs.com/package/context-mode) — MIT License
-- [`blender-mcp`](https://github.com/ahujasid/blender-mcp) *(optional)* — MIT License
+- [`blender-mcp` / `mcp-for-blender`](https://github.com/ahujasid/mcp-for-blender) *(optional, installed separately by user)* — GPL-3.0 License
