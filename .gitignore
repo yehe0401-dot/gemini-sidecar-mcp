@@ -1,0 +1,16 @@
+# Runtime logs & local generated configs
+*.log
+proxy-live.log
+mcp-config.json
+hud/hud_config.json
+hud/status.json
+hud/status.txt
+hud/_uia_watch*.ps1
+
+# Python / Node / OS artifacts
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.DS_Store
+Thumbs.db

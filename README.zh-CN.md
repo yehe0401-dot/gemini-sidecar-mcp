@@ -1,0 +1,130 @@
+# Gemini Sidecar MCP
+
+> **把外接副屏变成绝不抢鼠标的 Gemini 本地 AI 造物工坊** — Windows 一键部署、多屏自动分屏、10 对话实时悬浮窗、Blender + Playwright + 目录硬隔离，纯 `127.0.0.1` 免隧道零延迟直连执行。
+
+[English](./README.md) | [简体中文](./README.zh-CN.md)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Platform: Windows](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6.svg)](#30-秒快速上手)
+[![Transport: Local 127.0.0.1](https://img.shields.io/badge/Transport-127.0.0.1%20免隧道直连-22C55E.svg)](#核心优势对比)
+
+<!-- 可在此替换为 15 秒多屏实机演示 GIF -->
+<!-- ![Gemini Sidecar MCP Demo](./docs/demo.gif) -->
+
+---
+
+## 核心优势对比
+
+传统的桌面 Computer-Use Agent 会**强行霸占鼠标键盘**导致主屏完全无法办公；而用临时云端隧道（Serveo / Cloudflare / Tailscale）挂载远程 MCP 又经常过期报 `502`，导致 Gemini 只能甩一段 PowerShell 让你自己复制粘贴。
+
+**Gemini Sidecar MCP** 彻底解决这两个痛点，把副屏变成你的**静默全自动副驾**：
+
+| 维度 | 传统 Computer-Use 桌面 Agent | 云端隧道远程 MCP | **Gemini Sidecar MCP** |
+| :--- | :--- | :--- | :--- |
+| **鼠标与焦点** | 霸占键鼠、抢窗口焦点 | 后台运行 | **绝不抢鼠标 / 不抢焦点**（纯底层 MCP） |
+| **本机直连执行** | 易受 UI 遮挡报错 | 隧道过期报 `502`，被迫手动复制命令 | **纯 `127.0.0.1` 本机回环**（0 延迟、免隧道、免开 TUN） |
+| **多对话监控** | 单窗口阻塞 | 无 | **10 对话实时悬浮窗**（UIAutomation + 计时 + 点击直达） |
+| **多屏分屏排版** | 每次手动拖拽 | 手动 | **双击一键自动分屏**（左 Gemini + 右产出目录） |
+| **文件安全隔离** | 桌面/系统无限制 | 视配置而定 | **目录硬隔离**（默认锁定 `Desktop\gemini-output`） |
+| **API 费用** | 昂贵 API Token 消耗 | 免费 / 付费 | **零 API Key**（直接复用现有 Gemini 网页版） |
+
+---
+
+## 五大核心特性
+
+1. **ZERO Mouse Hijacking（绝不抢鼠标 / 不抢焦点）**
+   全程走纯底层 MCP（`filesystem`、`context-mode`、`@playwright/mcp` CDP、可选 `blender-mcp` Socket）。主屏照常写代码、看文档、打游戏，副屏静默后台造物。
+2. **10 对话实时任务悬浮窗（`hud/task_hud.pyw`）**
+   零第三方依赖的纯 Python（`tkinter`）+ Windows UIAutomation 置顶悬浮窗：
+   - 自动同步 **最多 10 条 Gemini 最近对话**（左侧边栏 + 已打开的 Gemini 标签页），无需手动登记；
+   - 实时识别状态并自动计时：**运行中**（蓝光闪烁 + 实时秒表）、**需授权**（橙光闪烁）、**超时预警**（连续运行超过 5 分钟自动红光闪烁 + 提示音防死循环）、**成功**（绿灯 + 定格耗时）、**失败**（红灯）；
+   - **单击任意行**自动置顶浏览器并**直接切换到该条对应的具体 Gemini 对话**（已开标签页自动切换 Tab，左侧边栏历史对话自动触发打开）；**拖拽自动记位置**，**右键菜单**支持开机自启与清空已结束历史；
+   - 内置本地 HTTP 接口（`http://127.0.0.1:19527/status`）及可选油猴脚本（`hud/gemini_hud_sync.user.js`），支持回车发送瞬间推送状态与报错检测。
+3. **纯 `127.0.0.1` 本机直连（国内用户友好，免隧道 / 免 TUN / 直接对话下令）**
+   - **海外用户**：开箱即用，零配置；
+   - **国内用户**：只要 Chrome 本来能正常打开 `gemini.google.com`，**无需折腾 Cloudflare / Serveo / Tailscale 内网穿透，也无需强制开 TUN 模式**。通过 Chrome `MCP-SuperAssistant` 扩展直连 `http://127.0.0.1:3006/mcp`，在对话里直接发话即可全自动调本机工具执行。
+4. **多屏自动检测与分屏（`scripts/arrange-monitors.ps1`）**
+   自动识别外接副屏（单屏环境自动回退主屏），左侧 68% 摆放 Chrome Gemini，右侧 32% 摆放产出文件夹，实时看着生成的网页、脚本或 3D 资产自动冒出。
+5. **目录安全硬隔离（Sandboxed Output Folder）**
+   `filesystem` MCP 默认硬锁在独立产出目录 `%USERPROFILE%\Desktop\gemini-output`，严禁 AI 乱写桌面根目录或系统文件。
+
+---
+
+## 30 秒快速上手
+
+### 环境要求
+- Windows 10 / 11
+- [Node.js 18+](https://nodejs.org/)（含 `node` 与 `npm`）
+- [Python 3.10+](https://www.python.org/)（仅使用内置标准库 `tkinter`，无需 `pip install`）
+- Google Chrome + **MCP SuperAssistant** 浏览器扩展
+- *（可选）* [Blender](https://www.blender.org/) + [`uv`](https://docs.astral.sh/uv/)（用于 `blender-mcp` 3D 建模）
+
+### 第 1 步：克隆仓库并运行一键安装脚本
+```powershell
+git clone https://github.com/yehe0401-dot/gemini-sidecar-mcp.git
+cd gemini-sidecar-mcp
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+脚本会自动通过官方 `npm` 拉取 MCP Proxy 与各 MCP Server，在桌面创建安全产出目录 `gemini-output`，生成参数化 `mcp-config.json`，并在桌面创建 **Gemini Sidecar Workbench** 快捷方式。
+
+### 第 2 步：配置 Chrome 扩展直连 `127.0.0.1`
+1. 在 Chrome 打开 `gemini.google.com`，展开右侧 **MCP SuperAssistant** 扩展面板。
+2. 将连接地址设为 `http://127.0.0.1:3006/mcp`（传输协议选 `StreamableHTTP`）。
+3. *（推荐）* 开启自动执行，并将延时直接设为 **3 秒**（兼顾流畅执行与规避频率限制的最佳平衡点）。
+
+### 第 3 步：粘贴直连执行规则到 Gemini
+将 [`templates/gemini-saved-info.md`](./templates/gemini-saved-info.md) 中的中文模板粘贴到 **Gemini 网页版 -> 设置 -> 已保存的信息（Saved Info）**，确保 Gemini 直接调本地工具干活，不再甩 PowerShell 让你手动复制。
+
+### 第 4 步：一键启动！
+双击桌面的 **Gemini Sidecar Workbench**（或运行 `.\launch-workbench.bat`），副屏会自动分屏排版，10 对话实时悬浮窗也会自动浮出。
+
+---
+
+## 常见排障：彻底解决 `502` 僵尸云端关联问题
+
+如果 Gemini 回复 *“因云端直连本机接口返回 502 离线，请在本地终端手动运行命令”*，没有走你右侧绿灯的 Chrome 扩展：
+
+1. 在 Chrome 网页版 Gemini 左侧点击 **更多 -> 自定义 -> 关联应用**；
+2. 滑到页面最底部 **「自定义应用」**，找到之前绑定的过期临时隧道（如 Serveo / Cloudflare 等）；
+3. 点击右侧 **`...` -> 取消关联 / 删除**；
+4. 刷新 Gemini 页面，之后 100% 走本机 `127.0.0.1:3006` Chrome 扩展全自动执行！
+
+---
+
+## 自定义参数与环境变量
+
+可在启动 `launch-workbench.bat` 前通过环境变量自定义：
+
+| 环境变量 | 默认值 | 说明 |
+| :--- | :--- | :--- |
+| `SIDECAR_OUTPUT_DIR` | `%USERPROFILE%\Desktop\gemini-output` | 目录硬隔离的安全产出文件夹路径 |
+| `SIDECAR_PORT` | `3006` | 本机 MCP Proxy 监听端口（`127.0.0.1`） |
+| `SIDECAR_CDP_PORT` | `9229` | Chrome 远程调试端口（供 Playwright MCP 接入） |
+| `SIDECAR_BLENDER_PORT` | `9876` | 本机 BlenderMCP Socket 端口 |
+| `SIDECAR_HUD_PORT` | `19527` | 悬浮窗本地 HTTP 状态推送端口 |
+| `SIDECAR_GEMINI_URL` | `https://gemini.google.com/app` | 启动时打开的 Gemini 网址 |
+
+如需手动指定分屏到特定编号的显示器：
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\arrange-monitors.ps1 -MonitorIndex 1 -LeftRatio 0.68
+```
+
+---
+
+## 合规与安全声明
+
+- 浏览器扩展的自动执行请保持合理延时（建议 **2–4 秒**），避免高频死循环触发限流；
+- 使用时请遵守目标平台的服务条款与本地法律法规；
+- 建议始终将 `filesystem` MCP 权限限制在专用产出目录内，切勿开放系统盘根目录。
+
+---
+
+## 开源致谢与协议说明
+
+本仓库**不打包任何第三方源码或二进制文件**，所有上游组件均由 `install.ps1` 从官方源实时安装：
+
+- [MCP-SuperAssistant / `@srbhptl39/mcp-superassistant-proxy`](https://github.com/srbhptl39/MCP-SuperAssistant) — MIT License
+- [`@modelcontextprotocol/server-filesystem`](https://github.com/modelcontextprotocol/servers) — MIT License
+- [`@playwright/mcp`](https://github.com/microsoft/playwright-mcp) — Apache-2.0 License
+- [`context-mode`](https://www.npmjs.com/package/context-mode) — MIT License
+- [`blender-mcp`](https://github.com/ahujasid/blender-mcp) *（可选）* — MIT License

@@ -1,0 +1,152 @@
+# Gemini Sidecar MCP
+
+> **Turn your second monitor into a hands-free AI workstation for Gemini Web** — 1-click Windows local MCP workbench (Filesystem sandbox, Playwright CDP, Context-Mode, optional Blender 3D, 10-Chat Live Task HUD) with auto split-screen & **ZERO mouse hijacking**.
+
+[English](./README.md) | [简体中文](./README.zh-CN.md)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Platform: Windows](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6.svg)](#quick-start-30-seconds)
+[![Transport: Local 127.0.0.1](https://img.shields.io/badge/Transport-127.0.0.1%20Zero--Tunnel-22C55E.svg)](#why-gemini-sidecar-mcp)
+
+<!-- Replace with a 15-second multi-monitor demo GIF -->
+<!-- ![Gemini Sidecar MCP Demo](./docs/demo.gif) -->
+
+---
+
+## Why Gemini Sidecar MCP?
+
+Most desktop AI agents either **hijack your mouse and keyboard** (blocking you from working) or force you to juggle fragile **cloud tunnels** (Serveo / Cloudflare / Tailscale) that expire with `502` errors and dump PowerShell snippets for you to copy-paste.
+
+**Gemini Sidecar MCP** puts Gemini Web on your secondary monitor as a true **silent copilot**:
+
+| Capability | Traditional Computer-Use Agent | Cloud-Tunnel MCP | **Gemini Sidecar MCP** |
+| :--- | :--- | :--- | :--- |
+| **Mouse & Focus Control** | Hijacks cursor & steals focus | Background | **ZERO Mouse Hijacking** (pure MCP) |
+| **Local Direct Execution** | Fragile UI clicking | Breaks with `502` when tunnel expires | **100% `127.0.0.1` loopback** (0ms latency, no tunnel, no TUN) |
+| **Multi-Chat Monitoring** | Single blocking window | None | **10-Chat Live Floating HUD** (UIAutomation + timer + click-to-focus) |
+| **Multi-Monitor Layout** | Manual window dragging | Manual | **1-Click Auto Split-Screen** (Gemini left + Output folder right) |
+| **File Safety** | Unrestricted desktop access | Varies | **Sandboxed Output Folder** (`Desktop\gemini-output`) |
+| **API Key Cost** | Expensive API tokens | Free / Paid | **$0 API Key** (uses your existing Gemini Web session) |
+
+---
+
+## Core Features
+
+1. **ZERO Mouse Hijacking**
+   All local actions run through background MCP servers (`filesystem`, `context-mode`, `@playwright/mcp` over CDP, and optional `blender-mcp` over Socket). Keep coding, browsing, or gaming on your primary monitor while Gemini builds on your side monitor.
+2. **10-Chat Live Floating HUD (`hud/task_hud.pyw`)**
+   Zero-dependency Python (`tkinter`) + Windows UIAutomation floating monitor:
+   - Automatically syncs up to **10 recent Gemini chats** (left sidebar + open Gemini tabs) with zero manual setup.
+   - Real-time 4-state badges & timers: **Running** (cyan blink + live timer), **Needs Approval** (amber blink), **Loop Warning** (rose blink + alert beep if running continuously past 5 minutes), **Success** (green + frozen duration), **Failed** (red).
+   - **Click any row** to focus Chrome **and automatically switch directly to that exact Gemini conversation** (via Windows UIAutomation `SelectionItemPattern` for open tabs and `InvokePattern` for left-sidebar history); **drag** to save position; **right-click** to toggle Windows auto-start or clear finished items.
+   - Exposes a local HTTP API (`http://127.0.0.1:19527/status?name=...&state=...`) and optional Tampermonkey userscript (`hud/gemini_hud_sync.user.js`) for instant status push.
+3. **Pure `127.0.0.1` Direct Execution (Zero Tunnel / Zero TUN / No `502` Trap)**
+   Connects Gemini Web directly to your local MCP proxy (`http://127.0.0.1:3006/mcp`, StreamableHTTP) via the Chrome MCP-SuperAssistant extension. Just type natural instructions in any Gemini chat and watch local tools execute automatically—no copy-pasting PowerShell commands.
+4. **Multi-Monitor Auto Split-Screen (`scripts/arrange-monitors.ps1`)**
+   Automatically detects your secondary monitor (with graceful fallback on single-monitor setups) and places Chrome Gemini on the left (68%) and your output folder on the right (32%) so you see generated files appear in real time.
+5. **Sandboxed Output Directory**
+   The `filesystem` MCP server is locked to a dedicated folder (`%USERPROFILE%\Desktop\gemini-output` by default) so AI never touches your Desktop root or system directories.
+
+---
+
+## Quick Start (30 Seconds)
+
+### Prerequisites
+- Windows 10 / 11
+- [Node.js 18+](https://nodejs.org/) (`node` & `npm`)
+- [Python 3.10+](https://www.python.org/) (standard library `tkinter`, zero `pip install` needed)
+- Google Chrome + the **MCP SuperAssistant** browser extension
+- *(Optional)* [Blender](https://www.blender.org/) + [`uv`](https://docs.astral.sh/uv/) for 3D scene generation via `blender-mcp`
+
+### Step 1: Clone & Run 1-Click Installer
+```powershell
+git clone https://github.com/yehe0401-dot/gemini-sidecar-mcp.git
+cd gemini-sidecar-mcp
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+This installs the official MCP proxy & servers via `npm`, creates `%USERPROFILE%\Desktop\gemini-output`, generates your local `mcp-config.json`, and places a **Gemini Sidecar Workbench** shortcut on your Desktop.
+
+### Step 2: Connect the Chrome Extension to `127.0.0.1`
+1. Open the **MCP SuperAssistant** extension sidebar in Chrome on `gemini.google.com`.
+2. Set the server endpoint to `http://127.0.0.1:3006/mcp` (Transport: `StreamableHTTP`).
+3. *(Recommended)* Enable auto-execute and set the delay to **3 seconds** (sweet spot between smooth automation and safe rate limits).
+
+### Step 3: Paste the Direct-Execution Rule into Gemini
+Copy the English or Chinese prompt from [`templates/gemini-saved-info.md`](./templates/gemini-saved-info.md) into **Gemini Web -> Settings -> Saved Info**.
+
+### Step 4: Launch!
+Double-click **Gemini Sidecar Workbench** on your Desktop (or run `.\launch-workbench.bat`).
+Your secondary monitor will automatically split into **Gemini Web (left)** + **Output Folder (right)**, and the **10-Chat Live Task HUD** will float on screen.
+
+---
+
+## Troubleshooting: Fixing the `502` Cloud-App Trap
+
+If Gemini replies with *"Cloud endpoint returned 502, please run this PowerShell command manually"* instead of using your green local Chrome MCP extension:
+
+1. In Gemini Web, open **More -> Customize -> Connected Apps** (or **Extensions / Custom Apps**).
+2. Scroll to the bottom under **Custom Apps** and find any expired temporary cloud tunnel (e.g., Serveo / Cloudflare / old MCP Proxy URL).
+3. Click **`...` -> Disconnect / Delete**.
+4. Refresh Gemini Web. All tool calls will now route 100% through your local `127.0.0.1:3006` Chrome extension automatically!
+
+---
+
+## Configuration & Environment Variables
+
+You can override defaults before calling `launch-workbench.bat`:
+
+| Variable | Default | Description |
+| :--- | :--- | :--- |
+| `SIDECAR_OUTPUT_DIR` | `%USERPROFILE%\Desktop\gemini-output` | Sandboxed output directory opened on the right side |
+| `SIDECAR_PORT` | `3006` | Local MCP Proxy port (`127.0.0.1`) |
+| `SIDECAR_CDP_PORT` | `9229` | Chrome remote debugging port for Playwright MCP |
+| `SIDECAR_BLENDER_PORT` | `9876` | Local BlenderMCP socket port |
+| `SIDECAR_HUD_PORT` | `19527` | Local HTTP status endpoint for `task_hud.pyw` |
+| `SIDECAR_GEMINI_URL` | `https://gemini.google.com/app` | Gemini Web URL opened on launch |
+
+To target a specific monitor manually:
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\arrange-monitors.ps1 -MonitorIndex 1 -LeftRatio 0.68
+```
+
+---
+
+## Repository Structure
+
+```text
+gemini-sidecar-mcp/
+├── README.md                       # English documentation
+├── README.zh-CN.md                 # Chinese documentation
+├── LICENSE                         # MIT License
+├── install.ps1                     # 1-click Windows installer (fetches official packages)
+├── launch-workbench.bat            # 1-click workbench launcher
+├── hud/
+│   ├── task_hud.pyw                # Zero-dependency 10-chat Windows UIAutomation HUD
+│   └── gemini_hud_sync.user.js     # Optional Tampermonkey instant-sync companion script
+├── scripts/
+│   ├── run-proxy.cmd               # Parameterized local 127.0.0.1 MCP Proxy launcher
+│   └── arrange-monitors.ps1        # Multi-monitor auto-detection & split-screen layout
+└── templates/
+    ├── mcp-config.example.json     # Sandboxed MCP server configuration template
+    └── gemini-saved-info.md        # Gemini "Saved Info" template for direct local execution
+```
+
+---
+
+## Compliance & Responsible Use
+
+- Keep a reasonable auto-execution delay (**2–4 seconds**) in your browser extension to avoid rapid-fire loops or rate limits.
+- Always respect the Terms of Service of Gemini Web and any websites you automate via Playwright MCP.
+- Keep `filesystem` MCP restricted to dedicated sandbox folders rather than system roots.
+
+---
+
+## Credits & Third-Party Licenses
+
+This repository does **not** bundle any third-party source code or binaries. `install.ps1` fetches official upstream packages directly:
+
+- [MCP-SuperAssistant / `@srbhptl39/mcp-superassistant-proxy`](https://github.com/srbhptl39/MCP-SuperAssistant) — MIT License
+- [`@modelcontextprotocol/server-filesystem`](https://github.com/modelcontextprotocol/servers) — MIT License
+- [`@playwright/mcp`](https://github.com/microsoft/playwright-mcp) — Apache-2.0 License
+- [`context-mode`](https://www.npmjs.com/package/context-mode) — MIT License
+- [`blender-mcp`](https://github.com/ahujasid/blender-mcp) *(optional)* — MIT License
