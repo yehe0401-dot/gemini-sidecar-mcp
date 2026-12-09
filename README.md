@@ -154,3 +154,9 @@ This repository does **not** bundle any third-party source code or binaries. `in
 - [`@playwright/mcp`](https://github.com/microsoft/playwright-mcp) — Apache-2.0 License
 - [`context-mode`](https://www.npmjs.com/package/context-mode) — MIT License
 - [`blender-mcp` / `mcp-for-blender`](https://github.com/ahujasid/mcp-for-blender) *(optional, installed separately by user)* — GPL-3.0 License
+
+---
+
+## Related Project
+
+- **[`zero-stall-agent`](https://github.com/yehe0401-dot/zero-stall-agent)** — Drop-in AI agent acceleration protocol (`AGENTS.md`, `CLAUDE.md`, `SKILL.md`, `llms.txt`) to eliminate agent stalls and 90%+ wasted MCP token burn (proven on a real Three.js 3D WebGL app built in <3 mins with 0 MCP calls).

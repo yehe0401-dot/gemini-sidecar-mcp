@@ -132,3 +132,9 @@ powershell -ExecutionPolicy Bypass -File .\scripts\arrange-monitors.ps1 -Monitor
 - [`@playwright/mcp`](https://github.com/microsoft/playwright-mcp) — Apache-2.0 License
 - [`context-mode`](https://www.npmjs.com/package/context-mode) — MIT License
 - [`blender-mcp` / `mcp-for-blender`](https://github.com/ahujasid/mcp-for-blender) *（可选，由用户自行安装）* — GPL-3.0 License
+
+---
+
+## 关联项目
+
+- **[`zero-stall-agent`](https://github.com/yehe0401-dot/zero-stall-agent)** — 开箱即用的 AI Agent 提速与零 MCP 额度税协议四件套（`AGENTS.md` / `CLAUDE.md` / `SKILL.md` / `llms.txt`），已在真实 Three.js 3D 工程中实证 3 分钟内 0 MCP 调用构建验收通过。
