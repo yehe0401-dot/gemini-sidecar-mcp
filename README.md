@@ -10,6 +10,8 @@
 
 ![Gemini Sidecar MCP Live Demo](./docs/demo.gif)
 
+> *Fun fact: Even this live demo recording itself was orchestrated end-to-end by an AI agent operating Gemini Web autonomously (auto-splitting windows, dispatching the prompt, monitoring file creation, and masking private areas).*
+
 ---
 
 ## Why Gemini Sidecar MCP?
