@@ -8,8 +8,7 @@
 [![Platform: Windows](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6.svg)](#30-秒快速上手)
 [![Transport: Local 127.0.0.1](https://img.shields.io/badge/Transport-127.0.0.1%20免隧道直连-22C55E.svg)](#核心优势对比)
 
-<!-- 可在此替换为 15 秒多屏实机演示 GIF -->
-<!-- ![Gemini Sidecar MCP Demo](./docs/demo.gif) -->
+![Gemini Sidecar MCP 实机演示](./docs/demo.gif)
 
 ---
 
@@ -75,8 +74,10 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 ### 第 3 步：粘贴直连执行规则到 Gemini
 将 [`templates/gemini-saved-info.md`](./templates/gemini-saved-info.md) 中的中文模板粘贴到 **Gemini 网页版 -> 设置 -> 已保存的信息（Saved Info）**，确保 Gemini 直接调本地工具干活，不再甩 PowerShell 让你手动复制。
 
-### 第 4 步：一键启动！
+### 第 4 步：一键启动，并在新对话前点一次 `MCP` 插入指令！
 双击桌面的 **Gemini Sidecar Workbench**（或运行 `.\launch-workbench.bat`），副屏会自动分屏排版，10 对话实时悬浮窗也会自动浮出。
+
+> **重要使用提示**：每次开启一个**新对话**前，只需点击输入框左侧的 **`MCP`** 按钮**插入一次 `MCP指令`** 即可！同一对话只需在开头插入一次，之后直接发自然语言任务就能全程自动调用本地工具执行，无需重复操作。
 
 ---
 

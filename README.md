@@ -8,8 +8,7 @@
 [![Platform: Windows](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6.svg)](#quick-start-30-seconds)
 [![Transport: Local 127.0.0.1](https://img.shields.io/badge/Transport-127.0.0.1%20Zero--Tunnel-22C55E.svg)](#why-gemini-sidecar-mcp)
 
-<!-- Replace with a 15-second multi-monitor demo GIF -->
-<!-- ![Gemini Sidecar MCP Demo](./docs/demo.gif) -->
+![Gemini Sidecar MCP Live Demo](./docs/demo.gif)
 
 ---
 
@@ -74,9 +73,11 @@ This installs the official MCP proxy & servers via `npm`, creates `%USERPROFILE%
 ### Step 3: Paste the Direct-Execution Rule into Gemini
 Copy the English or Chinese prompt from [`templates/gemini-saved-info.md`](./templates/gemini-saved-info.md) into **Gemini Web -> Settings -> Saved Info**.
 
-### Step 4: Launch!
+### Step 4: Launch & Insert MCP Instructions Once per New Chat
 Double-click **Gemini Sidecar Workbench** on your Desktop (or run `.\launch-workbench.bat`).
 Your secondary monitor will automatically split into **Gemini Web (left)** + **Output Folder (right)**, and the **10-Chat Live Task HUD** will float on screen.
+
+> **Important Tip**: At the start of each **new** Gemini conversation, click the **`MCP`** button next to the input box **once** to attach the `MCP Instructions` context. Once inserted at the beginning of a chat, you can send commands naturally for the rest of that conversation with full automatic local execution!
 
 ---
 
