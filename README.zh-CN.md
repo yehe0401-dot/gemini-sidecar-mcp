@@ -74,35 +74,35 @@ git clone https://github.com/yehe0401-dot/gemini-sidecar-mcp.git; cd gemini-side
 
 ---
 
-## 30 秒快速上手
+## 手动配置步骤（如无本地 AI 时展开）
+
+<details>
+<summary><b>点击展开 4 步手动安装与浏览器配置说明</b></summary>
 
 ### 环境要求
-- Windows 10 / 11
-- [Node.js 18+](https://nodejs.org/)（含 `node` 与 `npm`）
-- [Python 3.10+](https://www.python.org/)（仅使用内置标准库 `tkinter`，无需 `pip install`）
-- Google Chrome + **MCP SuperAssistant** 浏览器扩展
-- *（可选）* [Blender](https://www.blender.org/) + [`uv`](https://docs.astral.sh/uv/)（用于 `blender-mcp` 3D 建模）
+- Windows 10 / 11、[Node.js 18+](https://nodejs.org/)、[Python 3.10+](https://www.python.org/)
+- Google Chrome + [MCP SuperAssistant](https://github.com/srbhptl39/MCP-SuperAssistant/releases) 或 [MCP-SuperAssistant-G](https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G/releases) 浏览器扩展
+- *（可选）* `pip install pillow mcp` 启用只读 `see_screen`；[Blender](https://www.blender.org/) + [`uv`](https://docs.astral.sh/uv/) 启用 `blender-mcp`
 
-### 第 1 步：克隆仓库并运行一键安装脚本
+### 第 1 步：运行一键安装脚本
 ```powershell
 git clone https://github.com/yehe0401-dot/gemini-sidecar-mcp.git
 cd gemini-sidecar-mcp
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
-脚本会自动通过官方 `npm` 拉取 MCP Proxy 与各 MCP Server，在桌面创建安全产出目录 `gemini-output`，生成参数化 `mcp-config.json`，并在桌面创建 **Gemini Sidecar Workbench** 快捷方式。
 
 ### 第 2 步：配置 Chrome 扩展直连 `127.0.0.1`
-1. 在 Chrome 打开 `gemini.google.com`，展开右侧 **MCP SuperAssistant** 扩展面板。
-2. 将连接地址设为 `http://127.0.0.1:3006/mcp`（传输协议选 `StreamableHTTP`）。
-3. *（推荐）* 开启自动执行，并将延时直接设为 **3 秒**（兼顾流畅执行与规避频率限制的最佳平衡点）。
+1. 在 Chrome 打开 `gemini.google.com`，展开右侧扩展面板。
+2. 连接地址填 `http://127.0.0.1:3006/mcp`（传输协议选 `StreamableHTTP`）。
+3. 开启自动执行并将延时设为 **3 秒**。
 
 ### 第 3 步：粘贴直连执行规则到 Gemini
-将 [`templates/gemini-saved-info.md`](./templates/gemini-saved-info.md) 中的中文模板粘贴到 **Gemini 网页版 -> 设置 -> 已保存的信息（Saved Info）**，确保 Gemini 直接调本地工具干活，不再甩 PowerShell 让你手动复制。
+将 [`templates/gemini-saved-info.md`](./templates/gemini-saved-info.md) 中的中文模板粘贴到 **Gemini 网页版 -> 设置 -> 已保存的信息（Saved Info）**。
 
-### 第 4 步：一键启动，并在新对话前点一次 `MCP` 插入指令！
-双击桌面的 **Gemini Sidecar Workbench**（或运行 `.\launch-workbench.bat`），副屏会自动分屏排版，10 对话实时悬浮窗也会自动浮出。
+### 第 4 步：启动并在新对话前点一次 `MCP` 插入指令
+双击桌面的 **Gemini Sidecar Workbench**（或运行 `.\launch-workbench.bat`）。每次开启一个**新对话**前，点击输入框左侧 **`MCP`** 按钮**插入一次 `MCP指令`** 即可，同一对话后续无需重复操作。
 
-> **重要使用提示**：每次开启一个**新对话**前，只需点击输入框左侧的 **`MCP`** 按钮**插入一次 `MCP指令`** 即可！同一对话只需在开头插入一次，之后直接发自然语言任务就能全程自动调用本地工具执行，无需重复操作。
+</details>
 
 ---
 

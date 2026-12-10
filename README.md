@@ -73,36 +73,35 @@ Normally, **Gemini Web is trapped inside a browser tab** — it can only talk an
 
 ---
 
-## Quick Start (30 Seconds)
+## Manual Setup (Optional — If You Don't Use an AI Agent)
+
+<details>
+<summary><b>Click to expand 4-step manual installation & browser setup</b></summary>
 
 ### Prerequisites
-- Windows 10 / 11
-- [Node.js 18+](https://nodejs.org/) (`node` & `npm`)
-- [Python 3.10+](https://www.python.org/) (standard library `tkinter`, zero `pip install` needed)
-- Google Chrome + the **MCP SuperAssistant** browser extension
-- *(Optional)* [Blender](https://www.blender.org/) + [`uv`](https://docs.astral.sh/uv/) for 3D scene generation via `blender-mcp`
+- Windows 10 / 11, [Node.js 18+](https://nodejs.org/), [Python 3.10+](https://www.python.org/)
+- Google Chrome + [MCP SuperAssistant](https://github.com/srbhptl39/MCP-SuperAssistant/releases) or [MCP-SuperAssistant-G](https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G/releases) browser extension
+- *(Optional)* `pip install pillow mcp` for read-only `see_screen`; [Blender](https://www.blender.org/) + [`uv`](https://docs.astral.sh/uv/) for `blender-mcp`
 
-### Step 1: Clone & Run 1-Click Installer
+### Step 1: Run 1-Click Installer
 ```powershell
 git clone https://github.com/yehe0401-dot/gemini-sidecar-mcp.git
 cd gemini-sidecar-mcp
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
-This installs the official MCP proxy & servers via `npm`, creates `%USERPROFILE%\Desktop\gemini-output`, generates your local `mcp-config.json`, and places a **Gemini Sidecar Workbench** shortcut on your Desktop.
 
-### Step 2: Connect the Chrome Extension to `127.0.0.1`
-1. Open the **MCP SuperAssistant** extension sidebar in Chrome on `gemini.google.com`.
-2. Set the server endpoint to `http://127.0.0.1:3006/mcp` (Transport: `StreamableHTTP`).
-3. *(Recommended)* Enable auto-execute and set the delay to **3 seconds** (sweet spot between smooth automation and safe rate limits).
+### Step 2: Connect Chrome Extension to `127.0.0.1`
+1. Open the extension sidebar on `gemini.google.com`.
+2. Set endpoint to `http://127.0.0.1:3006/mcp` (Transport: `StreamableHTTP`).
+3. Enable auto-execute with a **3-second delay**.
 
-### Step 3: Paste the Direct-Execution Rule into Gemini
-Copy the English or Chinese prompt from [`templates/gemini-saved-info.md`](./templates/gemini-saved-info.md) into **Gemini Web -> Settings -> Saved Info**.
+### Step 3: Paste Direct-Execution Rule into Gemini
+Copy [`templates/gemini-saved-info.md`](./templates/gemini-saved-info.md) into **Gemini Web -> Settings -> Saved Info**.
 
-### Step 4: Launch & Insert MCP Instructions Once per New Chat
-Double-click **Gemini Sidecar Workbench** on your Desktop (or run `.\launch-workbench.bat`).
-Your secondary monitor will automatically split into **Gemini Web (left)** + **Output Folder (right)**, and the **10-Chat Live Task HUD** will float on screen.
+### Step 4: Launch & Insert `MCP` Context Once per New Chat
+Double-click **Gemini Sidecar Workbench** on your Desktop (or run `.\launch-workbench.bat`). At the start of each **new** chat, click the **`MCP`** button next to the input box **once** to attach `MCP Instructions` — after that, Gemini executes locally automatically for the entire chat.
 
-> **Important Tip**: At the start of each **new** Gemini conversation, click the **`MCP`** button next to the input box **once** to attach the `MCP Instructions` context. Once inserted at the beginning of a chat, you can send commands naturally for the rest of that conversation with full automatic local execution!
+</details>
 
 ---
 
@@ -143,17 +142,21 @@ powershell -ExecutionPolicy Bypass -File .\scripts\arrange-monitors.ps1 -Monitor
 gemini-sidecar-mcp/
 ├── README.md                       # English documentation
 ├── README.zh-CN.md                 # Chinese documentation
+├── llms.txt                        # Machine-readable AI agent setup & SEO index
 ├── LICENSE                         # MIT License
 ├── install.ps1                     # 1-click Windows installer (fetches official packages)
 ├── launch-workbench.bat            # 1-click workbench launcher
+├── docs/
+│   └── demo.gif                    # Real dual-pane live demo recording
 ├── hud/
 │   ├── task_hud.pyw                # Zero-dependency 10-chat Windows UIAutomation HUD
 │   └── gemini_hud_sync.user.js     # Optional Tampermonkey instant-sync companion script
 ├── scripts/
 │   ├── run-proxy.cmd               # Parameterized local 127.0.0.1 MCP Proxy launcher
-│   └── arrange-monitors.ps1        # Multi-monitor auto-detection & split-screen layout
+│   ├── arrange-monitors.ps1        # Multi-monitor auto-detection & split-screen layout
+│   └── screen_vision_mcp.py        # Optional read-only desktop/window capture MCP (see_screen)
 └── templates/
-    ├── mcp-config.example.json     # Sandboxed MCP server configuration template
+    ├── mcp-config.example.json     # Sandboxed MCP config template (with context-mode --agent gemini)
     └── gemini-saved-info.md        # Gemini "Saved Info" template for direct local execution
 ```
 
