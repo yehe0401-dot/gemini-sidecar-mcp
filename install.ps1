@@ -68,6 +68,20 @@ $configObj.mcpServers.filesystem.args = @(
     $OutputDir
 )
 
+$visionScript = Join-Path $RepoRoot "scripts\screen_vision_mcp.py"
+$hasVisionDeps = $false
+if (Test-Cmd "python") {
+    python -c "import PIL, mcp" 2>$null
+    if ($LASTEXITCODE -eq 0) { $hasVisionDeps = $true }
+}
+if ($hasVisionDeps) {
+    $configObj.mcpServers."screen-vision".args = @($visionScript)
+} else {
+    Write-Host "  -> Python 'pillow' or 'mcp' not installed; omitting optional 'screen-vision' MCP server." -ForegroundColor Yellow
+    Write-Host "     (Run 'pip install pillow mcp' later to enable read-only see_screen.)" -ForegroundColor DarkGray
+    $configObj.mcpServers.PSObject.Properties.Remove("screen-vision")
+}
+
 if ($SkipBlender -or -not (Test-Cmd "uvx")) {
     if (-not $SkipBlender) {
         Write-Host "  -> 'uvx' not found; omitting optional 'blender' MCP server from mcp-config.json." -ForegroundColor Yellow

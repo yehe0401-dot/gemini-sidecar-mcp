@@ -12,7 +12,10 @@
       "command": "npx",
       "args": [
         "-y",
-        "context-mode"
+        "context-mode",
+        "server",
+        "--agent",
+        "gemini"
       ]
     },
     "playwright": {
@@ -23,6 +26,12 @@
         "--cdp-endpoint",
         "http://127.0.0.1:9229",
         "--caps=vision"
+      ]
+    },
+    "screen-vision": {
+      "command": "python",
+      "args": [
+        "{{REPO_ROOT}}/scripts/screen_vision_mcp.py"
       ]
     },
     "blender": {

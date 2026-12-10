@@ -34,7 +34,7 @@
 ## 五大核心特性
 
 1. **ZERO Mouse Hijacking（绝不抢鼠标 / 不抢焦点）**
-   全程走纯底层 MCP（`filesystem`、`context-mode`、`@playwright/mcp` CDP、可选 `blender-mcp` Socket）。主屏照常写代码、看文档、打游戏，副屏静默后台造物。
+   全程走纯底层 MCP（`filesystem`、`context-mode server --agent gemini`、`@playwright/mcp` CDP、可选只读截屏 `screen-vision`（`see_screen`）及可选 `blender-mcp` Socket）。主屏照常写代码、看文档、打游戏，副屏静默后台造物。
 2. **10 对话实时任务悬浮窗（`hud/task_hud.pyw`）**
    零第三方依赖的纯 Python（`tkinter`）+ Windows UIAutomation 置顶悬浮窗：
    - 自动同步 **最多 10 条 Gemini 最近对话**（左侧边栏 + 已打开的 Gemini 标签页），无需手动登记；

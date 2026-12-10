@@ -34,7 +34,7 @@ Most desktop AI agents either **hijack your mouse and keyboard** (blocking you f
 ## Core Features
 
 1. **ZERO Mouse Hijacking**
-   All local actions run through background MCP servers (`filesystem`, `context-mode`, `@playwright/mcp` over CDP, and optional `blender-mcp` over Socket). Keep coding, browsing, or gaming on your primary monitor while Gemini builds on your side monitor.
+   All local actions run through background MCP servers (`filesystem`, `context-mode server --agent gemini`, `@playwright/mcp` over CDP, optional read-only `screen-vision` (`see_screen`), and optional `blender-mcp` over Socket). Keep coding, browsing, or gaming on your primary monitor while Gemini builds on your side monitor.
 2. **10-Chat Live Floating HUD (`hud/task_hud.pyw`)**
    Zero-dependency Python (`tkinter`) + Windows UIAutomation floating monitor:
    - Automatically syncs up to **10 recent Gemini chats** (left sidebar + open Gemini tabs) with zero manual setup.
