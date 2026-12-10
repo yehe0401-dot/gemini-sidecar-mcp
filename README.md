@@ -1,7 +1,7 @@
-# Gemini Sidecar MCP
+# Gemini Sidecar MCP — 1-Click Gemini Web to Antigravity
 
-> **Turn cloud-only Gemini Web into a full local Antigravity / Claude Code-class desktop agent — `$0` API key, pure `127.0.0.1` loopback, ZERO mouse hijacking.**  
-> Give Gemini Web real local hands and eyes on Windows: read & edit your local projects (`filesystem`), execute local shell/code (`context-mode`), inspect your screen (`see_screen`), drive Chrome (`playwright`), and control Blender 3D — paired with 1-click multi-monitor split-screen and a 10-chat live floating HUD.
+> **1-Click Gemini Web → Local Antigravity-Class Desktop Agent** — zero API key, pure `127.0.0.1` loopback, ZERO mouse hijacking.  
+> Give cloud-only Gemini Web real local hands and eyes on Windows: read & edit your local projects (`filesystem`), execute local shell/code (`context-mode`), inspect your screen (`see_screen`), drive Chrome (`playwright`), and control Blender 3D — paired with 1-click multi-monitor split-screen and a 10-chat live floating HUD.
 
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
@@ -146,6 +146,7 @@ gemini-sidecar-mcp/
 - Keep a reasonable auto-execution delay (**2–4 seconds**) in your browser extension to avoid rapid-fire loops or rate limits.
 - Always respect the Terms of Service of Gemini Web and any websites you automate via Playwright MCP.
 - Keep `filesystem` MCP restricted to dedicated sandbox folders rather than system roots.
+- *Disclaimer: This is an independent, unofficial open-source community tool and is not affiliated with or endorsed by Google, Gemini, or Antigravity.*
 
 ---
 

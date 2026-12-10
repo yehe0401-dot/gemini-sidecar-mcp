@@ -1,6 +1,7 @@
-# Gemini Sidecar MCP
+# Gemini Sidecar MCP — 一键 Gemini 变 Antigravity
 
-> **把原本只能困在云端网页里的 Gemini，一键改造成像 Antigravity / Claude Code 一样的全能本机 AI Agent** — 零 API 费用、纯 `127.0.0.1` 本机直连、绝不抢鼠标！直接读取并修改你的本地项目文件、运行本地命令（`context-mode`）、只读看屏（`see_screen`）、驱动 Playwright 与 Blender 3D，配套一键多屏分屏与 10 对话实时悬浮窗。
+> **一键把纯云端网页版 Gemini 变成 Antigravity 级全能本机 AI Agent** — 零 API 费用、纯 `127.0.0.1` 本机直连、绝不抢鼠标！  
+> 直接读取并修改你的本地项目文件（`filesystem`）、运行本地终端与代码（`context-mode`）、只读看屏（`see_screen`）、驱动 Playwright 与 Blender 3D，配套一键多屏分屏与 10 对话实时悬浮窗。
 
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
@@ -123,6 +124,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\arrange-monitors.ps1 -Monitor
 - 浏览器扩展的自动执行请保持合理延时（建议 **2–4 秒**），避免高频死循环触发限流；
 - 使用时请遵守目标平台的服务条款与本地法律法规；
 - 建议始终将 `filesystem` MCP 权限限制在专用产出目录内，切勿开放系统盘根目录。
+- *免责声明：本项目为独立开源社区工具，与 Google / Gemini / Antigravity 官方无隶属或背书关系。*
 
 ---
 
