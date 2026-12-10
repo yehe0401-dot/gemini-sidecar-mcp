@@ -1,6 +1,7 @@
 # Gemini Sidecar MCP
 
-> **Turn your second monitor into a hands-free AI workstation for Gemini Web** — 1-click Windows local MCP workbench (Filesystem sandbox, Playwright CDP, Context-Mode, optional Blender 3D, 10-Chat Live Task HUD) with auto split-screen & **ZERO mouse hijacking**.
+> **Turn cloud-only Gemini Web into a full local Antigravity / Claude Code-class desktop agent — `$0` API key, pure `127.0.0.1` loopback, ZERO mouse hijacking.**  
+> Give Gemini Web real local hands and eyes on Windows: read & edit your local projects (`filesystem`), execute local shell/code (`context-mode`), inspect your screen (`see_screen`), drive Chrome (`playwright`), and control Blender 3D — paired with 1-click multi-monitor split-screen and a 10-chat live floating HUD.
 
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
@@ -14,27 +15,31 @@
 
 ---
 
-## Why Gemini Sidecar MCP?
+## Why Gemini Sidecar MCP? (From Cloud-Trapped Chat → Full Local Agent)
 
-Most desktop AI agents either **hijack your mouse and keyboard** (blocking you from working) or force you to juggle fragile **cloud tunnels** (Serveo / Cloudflare / Tailscale) that expire with `502` errors and dump PowerShell snippets for you to copy-paste.
+Normally, **Gemini Web is trapped inside a browser tab** — it can only talk and dump PowerShell/code snippets for you to copy-paste manually, while local agent IDEs like **Antigravity / Claude Code / Cursor** require separate apps or paid API/token quotas.
 
-**Gemini Sidecar MCP** puts Gemini Web on your secondary monitor as a true **silent copilot**:
+**Gemini Sidecar MCP** bridges that gap completely: it unlocks **Antigravity-class local engineering & desktop automation directly inside Gemini Web**, using a pure local `127.0.0.1` MCP stack with **$0 API cost** and **ZERO mouse hijacking**:
 
-| Capability | Traditional Computer-Use Agent | Cloud-Tunnel MCP | **Gemini Sidecar MCP** |
+| Capability | Stock Gemini Web (Cloud-Only) | Traditional Computer-Use Agent | **Gemini Sidecar MCP (Local Agent)** |
 | :--- | :--- | :--- | :--- |
-| **Mouse & Focus Control** | Hijacks cursor & steals focus | Background | **ZERO Mouse Hijacking** (pure MCP) |
-| **Local Direct Execution** | Fragile UI clicking | Breaks with `502` when tunnel expires | **100% `127.0.0.1` loopback** (0ms latency, no tunnel, no TUN) |
-| **Multi-Chat Monitoring** | Single blocking window | None | **10-Chat Live Floating HUD** (UIAutomation + timer + click-to-focus) |
-| **Multi-Monitor Layout** | Manual window dragging | Manual | **1-Click Auto Split-Screen** (Gemini left + Output folder right) |
-| **File Safety** | Unrestricted desktop access | Varies | **Sandboxed Output Folder** (`Desktop\gemini-output`) |
-| **API Key Cost** | Expensive API tokens | Free / Paid | **$0 API Key** (uses your existing Gemini Web session) |
+| **Read & Edit Local Projects** | Cannot access local disk (copy-paste only) | Fragile UI clicking | **Full local read/write** via `filesystem` MCP (sandboxed) |
+| **Run Local Shell / Code** | Cannot execute locally | Slow & hijacks terminal | **Native local execution** via `context-mode` (`server --agent gemini`) |
+| **See Desktop & Drive Browser** | Blind to local apps | Hijacks cursor & steals focus | **Read-only `see_screen` + Playwright CDP** — **ZERO mouse hijacking** |
+| **Connection & Stability** | Cloud-only (or `502` expired tunnels) | Heavy local runtime | **100% `127.0.0.1` loopback** (0ms latency, no tunnel, no TUN) |
+| **Multi-Chat & Multi-Monitor** | Single passive tab | Blocks your primary screen | **10-Chat Live Floating HUD** + **1-Click Auto Split-Screen** |
+| **API Key Cost** | Free Web session | Expensive API tokens | **$0 API Key** (uses your existing Gemini Web session) |
 
 ---
 
 ## Core Features
 
-1. **ZERO Mouse Hijacking**
-   All local actions run through background MCP servers (`filesystem`, `context-mode server --agent gemini`, `@playwright/mcp` over CDP, optional read-only `screen-vision` (`see_screen`), and optional `blender-mcp` over Socket). Keep coding, browsing, or gaming on your primary monitor while Gemini builds on your side monitor.
+1. **Antigravity-Class Local Capabilities Inside Gemini Web (ZERO Mouse Hijacking)**
+   Breaks Gemini Web out of the cloud sandbox by connecting a full local MCP toolkit over `127.0.0.1`:
+   - **`filesystem`**: Read existing local projects, inspect codebases, and write/refactor files inside your allowed directories;
+   - **`context-mode` (`server --agent gemini`)**: Execute local shell commands, scripts, builds, and tests directly on your machine;
+   - **`screen-vision` (`see_screen`)**: Read-only desktop/window capture so Gemini can inspect local UI or terminal output without touching your mouse;
+   - **`@playwright/mcp` (CDP)** & optional **`blender-mcp`**: Automate live browser workflows and 3D scene creation silently in the background while you keep working freely on your primary monitor.
 2. **10-Chat Live Floating HUD (`hud/task_hud.pyw`)**
    Zero-dependency Python (`tkinter`) + Windows UIAutomation floating monitor:
    - Automatically syncs up to **10 recent Gemini chats** (left sidebar + open Gemini tabs) with zero manual setup.

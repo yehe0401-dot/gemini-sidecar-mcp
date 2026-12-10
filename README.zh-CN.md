@@ -1,6 +1,6 @@
 # Gemini Sidecar MCP
 
-> **把外接副屏变成绝不抢鼠标的 Gemini 本地 AI 造物工坊** — Windows 一键部署、多屏自动分屏、10 对话实时悬浮窗、Blender + Playwright + 目录硬隔离，纯 `127.0.0.1` 免隧道零延迟直连执行。
+> **把原本只能困在云端网页里的 Gemini，一键改造成像 Antigravity / Claude Code 一样的全能本机 AI Agent** — 零 API 费用、纯 `127.0.0.1` 本机直连、绝不抢鼠标！直接读取并修改你的本地项目文件、运行本地命令（`context-mode`）、只读看屏（`see_screen`）、驱动 Playwright 与 Blender 3D，配套一键多屏分屏与 10 对话实时悬浮窗。
 
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
@@ -14,27 +14,31 @@
 
 ---
 
-## 核心优势对比
+## 核心优势对比：从“纯云端聊天网页”进化为“Antigravity 级本机 Agent”
 
-传统的桌面 Computer-Use Agent 会**强行霸占鼠标键盘**导致主屏完全无法办公；而用临时云端隧道（Serveo / Cloudflare / Tailscale）挂载远程 MCP 又经常过期报 `502`，导致 Gemini 只能甩一段 PowerShell 让你自己复制粘贴。
+原生网页版 Gemini 只能困在云端浏览器里“光说不练”，每次都要甩一段代码或 PowerShell 让你手动复制粘贴；而传统桌面 Computer-Use Agent 又会强行霸占鼠标键盘，或者需要昂贵的 API Token 额度。
 
-**Gemini Sidecar MCP** 彻底解决这两个痛点，把副屏变成你的**静默全自动副驾**：
+**Gemini Sidecar MCP** 彻底打破云端隔离：让你用**现有的免费网页版 Gemini**，直接获得 **像 Antigravity / Claude Code 一样的全套本地开发与桌面执行能力**——读本地工程、写代码、跑终端命令、看屏幕、操浏览器、建 3D，全程 `127.0.0.1` 本机直连、**绝不抢主屏鼠标**：
 
-| 维度 | 传统 Computer-Use 桌面 Agent | 云端隧道远程 MCP | **Gemini Sidecar MCP** |
+| 维度 | 原生网页版 Gemini（纯云端） | 传统 Computer-Use 桌面 Agent | **Gemini Sidecar MCP（本机全能 Agent）** |
 | :--- | :--- | :--- | :--- |
-| **鼠标与焦点** | 霸占键鼠、抢窗口焦点 | 后台运行 | **绝不抢鼠标 / 不抢焦点**（纯底层 MCP） |
-| **本机直连执行** | 易受 UI 遮挡报错 | 隧道过期报 `502`，被迫手动复制命令 | **纯 `127.0.0.1` 本机回环**（0 延迟、免隧道、免开 TUN） |
-| **多对话监控** | 单窗口阻塞 | 无 | **10 对话实时悬浮窗**（UIAutomation + 计时 + 点击直达） |
-| **多屏分屏排版** | 每次手动拖拽 | 手动 | **双击一键自动分屏**（左 Gemini + 右产出目录） |
-| **文件安全隔离** | 桌面/系统无限制 | 视配置而定 | **目录硬隔离**（默认锁定 `Desktop\gemini-output`） |
-| **API 费用** | 昂贵 API Token 消耗 | 免费 / 付费 | **零 API Key**（直接复用现有 Gemini 网页版） |
+| **读写本机工作目录** | 无法读取本机文件（只能手动复制粘贴） | 易受 UI 遮挡报错 | **完整本机读写**（`filesystem` MCP，目录白名单安全隔离） |
+| **执行本地命令与脚本** | 无法本机执行 | 慢且抢终端焦点 | **直接跑本机终端/代码**（`context-mode server --agent gemini`） |
+| **看屏幕与操控浏览器** | 看不到本机窗口 | 强抢键鼠、打断主屏工作 | **只读 `see_screen` + Playwright CDP**，**绝不抢鼠标** |
+| **本机直连稳定性** | 纯云端（挂临时隧道易过期报 `502`） | 依赖重 | **纯 `127.0.0.1` 本机回环**（0 延迟、免隧道、免开 TUN） |
+| **多对话与多屏体验** | 单个被动标签页 | 霸占主屏 | **10 对话实时悬浮窗** + **一键副屏自动分屏** |
+| **API 费用** | 免费网页会话 | 昂贵 API Token 消耗 | **零 API Key**（直接复用现有 Gemini 网页版） |
 
 ---
 
 ## 五大核心特性
 
-1. **ZERO Mouse Hijacking（绝不抢鼠标 / 不抢焦点）**
-   全程走纯底层 MCP（`filesystem`、`context-mode server --agent gemini`、`@playwright/mcp` CDP、可选只读截屏 `screen-vision`（`see_screen`）及可选 `blender-mcp` Socket）。主屏照常写代码、看文档、打游戏，副屏静默后台造物。
+1. **让网页版 Gemini 拥有 Antigravity 级本机手眼（且绝不抢鼠标）**
+   通过纯本机 `127.0.0.1` MCP 协议，把原本纯云端的 Gemini 变成真正的本地工程与自动化 Agent：
+   - **`filesystem`**：直接读取你现有的本地项目代码与文档，在白名单安全目录内自动新建、重构与写入文件；
+   - **`context-mode`（`server --agent gemini`）**：直接在你电脑本地执行命令行、脚本、构建与自动化测试；
+   - **`screen-vision`（`see_screen`）**：只读截取桌面或活动窗口，让 Gemini 看懂本地界面与终端报错，不抢鼠标焦点；
+   - **`@playwright/mcp`（CDP）** 与可选 **`blender-mcp`**：后台静默操控浏览器与 3D 建模，主屏照常办公、写代码或娱乐。
 2. **10 对话实时任务悬浮窗（`hud/task_hud.pyw`）**
    零第三方依赖的纯 Python（`tkinter`）+ Windows UIAutomation 置顶悬浮窗：
    - 自动同步 **最多 10 条 Gemini 最近对话**（左侧边栏 + 已打开的 Gemini 标签页），无需手动登记；
