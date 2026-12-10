@@ -1,7 +1,7 @@
 # Gemini Sidecar MCP — 1-Click Gemini Web to Antigravity
 
-> **1-Click Gemini Web → Local Antigravity-Class Desktop Agent** — zero API key, pure `127.0.0.1` loopback, ZERO mouse hijacking.  
-> Give cloud-only Gemini Web real local hands and eyes on Windows: read & edit your local projects (`filesystem`), execute local shell/code (`context-mode`), inspect your screen (`see_screen`), drive Chrome (`playwright`), and control Blender 3D — paired with 1-click multi-monitor split-screen and a 10-chat live floating HUD.
+> **Turn Gemini Web task mode directly into local work** — 1-click local Antigravity-class desktop agent, `$0` API key, pure `127.0.0.1` loopback, ZERO mouse hijacking.  
+> Read & edit your local projects (`filesystem`), execute local shell/code (`context-mode`), inspect your screen (`see_screen`), drive Chrome (`playwright`), and control Blender 3D — paired with 1-click multi-monitor split-screen and a 10-chat live floating HUD.
 
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 

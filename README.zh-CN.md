@@ -1,6 +1,6 @@
 # Gemini Sidecar MCP — 一键 Gemini 变 Antigravity
 
-> **一键把纯云端网页版 Gemini 变成 Antigravity 级全能本机 AI Agent** — 零 API 费用、纯 `127.0.0.1` 本机直连、绝不抢鼠标！  
+> **网页版 Gemini 任务模式可以直接变成本地工作** — 一键升级 Antigravity 级全能本机 AI Agent，零 API 费用、纯 `127.0.0.1` 本机直连、绝不抢鼠标！  
 > 直接读取并修改你的本地项目文件（`filesystem`）、运行本地终端与代码（`context-mode`）、只读看屏（`see_screen`）、驱动 Playwright 与 Blender 3D，配套一键多屏分屏与 10 对话实时悬浮窗。
 
 [English](./README.md) | [简体中文](./README.zh-CN.md)
