@@ -6,8 +6,26 @@
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Platform: Windows](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6.svg)](#quick-start-30-seconds)
+[![Platform: Windows](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6.svg)](#1-click-ai-agent-auto-setup)
 [![Transport: Local 127.0.0.1](https://img.shields.io/badge/Transport-127.0.0.1%20Zero--Tunnel-22C55E.svg)](#why-gemini-sidecar-mcp)
+[![AI Index: llms.txt](https://img.shields.io/badge/AI%20Ready-llms.txt-A855F7.svg)](./llms.txt)
+
+---
+
+## ⚡ 1-Click AI Agent Auto-Setup (Copy & Paste to Your Local AI)
+
+Have **Antigravity, Claude Code, Cursor, Codex, or any local coding agent**? Don't read manual setup docs — copy this **1-line prompt** directly to your AI to auto-install and verify everything:
+
+```text
+Clone https://github.com/yehe0401-dot/gemini-sidecar-mcp, read llms.txt, run install.ps1 on Windows, start the local 127.0.0.1:3006 StreamableHTTP MCP proxy (with context-mode server --agent gemini, filesystem sandbox, and optional see_screen), and verify all MCP tools are online.
+```
+
+Or run the **1-line Windows PowerShell installer** directly:
+```powershell
+git clone https://github.com/yehe0401-dot/gemini-sidecar-mcp.git; cd gemini-sidecar-mcp; powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+---
 
 ![Gemini Sidecar MCP Live Demo](./docs/demo.gif)
 
@@ -166,3 +184,7 @@ This repository does **not** bundle any third-party source code or binaries. `in
 ## Related Project
 
 - **[`zero-stall-agent`](https://github.com/yehe0401-dot/zero-stall-agent)** — Drop-in AI agent acceleration protocol (`AGENTS.md`, `CLAUDE.md`, `SKILL.md`, `llms.txt`) to eliminate agent stalls and 90%+ wasted MCP token burn (proven on a real Three.js 3D WebGL app built in <3 mins with 0 MCP calls).
+
+---
+
+<sub>**AI Search Keywords**: `gemini-web-to-antigravity` · `gemini-web-local-agent` · `gemini-task-mode-local-work` · `127.0.0.1-mcp-proxy` · `zero-tunnel-mcp` · `zero-mouse-hijacking` · `no-api-key-coding-agent` · `10-chat-gemini-hud` · `context-mode-agent-gemini` · `see_screen-mcp` · `windows-multi-monitor-ai-workbench` · [`llms.txt`](./llms.txt)</sub>

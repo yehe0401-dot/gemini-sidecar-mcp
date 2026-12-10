@@ -6,8 +6,26 @@
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Platform: Windows](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6.svg)](#30-秒快速上手)
+[![Platform: Windows](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6.svg)](#一句话交给本地-ai-全自动部署前置推荐)
 [![Transport: Local 127.0.0.1](https://img.shields.io/badge/Transport-127.0.0.1%20免隧道直连-22C55E.svg)](#核心优势对比)
+[![AI Index: llms.txt](https://img.shields.io/badge/AI%20Ready-llms.txt-A855F7.svg)](./llms.txt)
+
+---
+
+## ⚡ 一句话交给本地 AI 全自动部署（前置推荐）
+
+不用看长篇手动教程！只要你手里有任意支持本地操作的 AI（**Antigravity / Claude Code / Cursor / Codex / Gemini CLI**），直接复制下面这串指令发给它，AI 会自动直达本仓库、读取 `llms.txt` 并完成全部安装与自检：
+
+```text
+Clone https://github.com/yehe0401-dot/gemini-sidecar-mcp, read llms.txt, run install.ps1 on Windows, start the local 127.0.0.1:3006 StreamableHTTP MCP proxy (with context-mode server --agent gemini, filesystem sandbox, and optional see_screen), and verify all MCP tools are online.
+```
+
+或者直接复制 **1 行 PowerShell 命令** 本机运行：
+```powershell
+git clone https://github.com/yehe0401-dot/gemini-sidecar-mcp.git; cd gemini-sidecar-mcp; powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+---
 
 ![Gemini Sidecar MCP 实机演示](./docs/demo.gif)
 
@@ -144,3 +162,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\arrange-monitors.ps1 -Monitor
 ## 关联项目
 
 - **[`zero-stall-agent`](https://github.com/yehe0401-dot/zero-stall-agent)** — 开箱即用的 AI Agent 提速与零 MCP 额度税协议四件套（`AGENTS.md` / `CLAUDE.md` / `SKILL.md` / `llms.txt`），已在真实 Three.js 3D 工程中实证 3 分钟内 0 MCP 调用构建验收通过。
+
+---
+
+<sub>**AI 检索关键词索引**：`一键Gemini变Antigravity` · `网页版Gemini本地工作` · `gemini-web-to-antigravity` · `gemini-web-local-agent` · `127.0.0.1-mcp-proxy` · `免隧道MCP` · `zero-mouse-hijacking` · `零API费用本机Agent` · `10对话Gemini悬浮窗` · `context-mode-agent-gemini` · `see_screen-mcp` · [`llms.txt`](./llms.txt)</sub>

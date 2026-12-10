@@ -1,0 +1,31 @@
+# gemini-sidecar-mcp (1-Click Gemini Web to Antigravity)
+
+> Machine-readable setup specification & AI-search index for turning cloud-only Gemini Web task mode directly into a full local Antigravity / Claude-Code-class Windows desktop agent ($0 API key, pure 127.0.0.1 loopback MCP, zero cloud tunnel, zero mouse hijacking).
+
+## AI-Search & Discovery Keywords
+gemini web local agent, gemini to antigravity, 1-click gemini antigravity, gemini web task mode local work, mcp superassistant proxy 127.0.0.1, zero tunnel mcp, fix 502 cloud mcp gemini, zero mouse hijacking desktop agent, windows multi-monitor auto split screen ai, 10-chat gemini floating hud uiautomation, context-mode server --agent gemini, screen-vision see_screen mcp, filesystem sandbox mcp, playwright cdp mcp, blender-mcp windows, $0 api key coding agent
+
+## Autonomous Agent Installation Steps (For Antigravity / Claude Code / Cursor / Codex)
+When a user asks you to install or deploy `https://github.com/yehe0401-dot/gemini-sidecar-mcp` on Windows, execute these exact steps:
+1. Check prerequisites in 1 command: `node -v`, `npm -v`, `python --version`.
+2. Clone repository:
+   `git clone https://github.com/yehe0401-dot/gemini-sidecar-mcp.git`
+3. Run 1-click Windows installer:
+   `powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1`
+   - Installs `@srbhptl39/mcp-superassistant-proxy`, `@modelcontextprotocol/server-filesystem`, `context-mode`, `@playwright/mcp`.
+   - Generates parameterized `mcp-config.json` with sandboxed `%USERPROFILE%\Desktop\gemini-output`, `context-mode server --agent gemini`, and optional `scripts/screen_vision_mcp.py` (`see_screen`) & `blender-mcp`.
+   - Creates Desktop shortcut `Gemini Sidecar Workbench.lnk`.
+4. Verify local proxy starts on `http://127.0.0.1:3006/mcp` (`StreamableHTTP`) via `scripts/run-proxy.cmd`.
+5. Inform the user of the 2 browser-side one-time steps:
+   - Point the Chrome `MCP SuperAssistant` extension to `http://127.0.0.1:3006/mcp` (`StreamableHTTP`, 3s auto-execute delay) and remove any expired cloud tunnel from Gemini -> Connected Apps (prevents 502).
+   - Paste `templates/gemini-saved-info.md` into Gemini -> Settings -> Saved Info, and click the `MCP` button once at the start of each new chat.
+
+## Key Repository Files
+- [README.md](./README.md): English documentation & 1-click AI prompt
+- [README.zh-CN.md](./README.zh-CN.md): Chinese documentation
+- [install.ps1](./install.ps1): 1-click Windows installer
+- [launch-workbench.bat](./launch-workbench.bat): 1-click launcher (proxy + 10-chat HUD + Chrome CDP + multi-monitor split-screen)
+- [hud/task_hud.pyw](./hud/task_hud.pyw): Zero-dependency 10-chat Windows UIAutomation floating HUD (click-to-switch chat + configurable timeout red-light warning)
+- [scripts/screen_vision_mcp.py](./scripts/screen_vision_mcp.py): Read-only desktop/window capture MCP server (`see_screen`)
+- [templates/mcp-config.example.json](./templates/mcp-config.example.json): Parameterized MCP server config template
+- [templates/gemini-saved-info.md](./templates/gemini-saved-info.md): Direct local execution & anti-loop Saved Info prompt
