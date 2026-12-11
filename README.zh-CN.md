@@ -137,11 +137,13 @@ powershell -ExecutionPolicy Bypass -File .\scripts\arrange-monitors.ps1 -Monitor
 
 ---
 
-## 合规与安全声明
+## 安全边界与合规声明
 
-- 浏览器扩展的自动执行请保持合理延时（建议 **2–4 秒**），避免高频死循环触发限流；
-- 使用时请遵守目标平台的服务条款与本地法律法规；
-- 建议始终将 `filesystem` MCP 权限限制在专用产出目录内，切勿开放系统盘根目录。
+> **开启本地命令执行（`context-mode`）或只读看屏（`see_screen`）前，请务必阅读完整的 [`SECURITY.md`](./SECURITY.md) 安全模型文档。**
+
+- **最小权限分级**：仅需本地生成网页/文档时，优先使用零 Shell / 零看屏暴露的 [`templates/mcp-config.safe.json`](./templates/mcp-config.safe.json)（仅开放独立沙盒目录）；按需开启 `context-mode` / `screen-vision` 时，建议对敏感或破坏性命令保留浏览器扩展**手动确认**；
+- **纯本机隔离与防注入**：严禁将 `127.0.0.1:3006` 暴露到公网；调用 `see_screen` 前请关闭密码管理器与隐私窗口；用 Playwright 浏览不受信任网页时建议关闭 Shell 工具以防间接提示词注入；
+- **合规使用**：自动执行保持 **3 秒** 合理延时，遵守目标平台服务条款，严禁开放系统盘根目录。
 - *免责声明：本项目为独立开源社区工具，与 Google / Gemini / Antigravity 官方无隶属或背书关系。*
 
 ---

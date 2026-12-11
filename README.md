@@ -162,11 +162,13 @@ gemini-sidecar-mcp/
 
 ---
 
-## Compliance & Responsible Use
+## Security & Compliance
 
-- Keep a reasonable auto-execution delay (**2–4 seconds**) in your browser extension to avoid rapid-fire loops or rate limits.
-- Always respect the Terms of Service of Gemini Web and any websites you automate via Playwright MCP.
-- Keep `filesystem` MCP restricted to dedicated sandbox folders rather than system roots.
+> **Read [`SECURITY.md`](./SECURITY.md) before enabling shell (`context-mode`) or screen-capture (`see_screen`) tools.**
+
+- **Start with Least Privilege**: Use [`templates/mcp-config.safe.json`](./templates/mcp-config.safe.json) (sandboxed `filesystem` only, zero shell/screen exposure) if you only need local file generation; opt in to `context-mode` / `screen-vision` only when needed and keep manual approval enabled for sensitive commands.
+- **Loopback-Only (`127.0.0.1`)**: Never expose port `3006` via public tunnels; close sensitive windows before calling read-only `see_screen`; disable shell tools when browsing untrusted sites via Playwright to avoid indirect prompt injection.
+- **Responsible Use**: Keep a **3-second** auto-execution delay, respect Gemini Web & third-party Terms of Service, and keep `filesystem` restricted to dedicated sandbox folders.
 - *Disclaimer: This is an independent, unofficial open-source community tool and is not affiliated with or endorsed by Google, Gemini, or Antigravity.*
 
 ---
