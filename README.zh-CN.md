@@ -159,6 +159,14 @@ powershell -ExecutionPolicy Bypass -File .\scripts\arrange-monitors.ps1 -Monitor
 
 ---
 
+## 留言反馈与交流
+
+使用中遇到任何报错、适配需求或改进建议，欢迎随时留言，我会及时跟进修复：
+- **开源留言板与讨论区**：[GitHub Discussions](https://github.com/yehe0401-dot/gemini-sidecar-mcp/discussions)
+- **提交 Bug 或功能建议**：[GitHub Issues](https://github.com/yehe0401-dot/gemini-sidecar-mcp/issues/new/choose)
+
+---
+
 ## 关联项目
 
 - **[`zero-stall-agent`](https://github.com/yehe0401-dot/zero-stall-agent)** — 开箱即用的 AI Agent 提速与零 MCP 额度税协议四件套（`AGENTS.md` / `CLAUDE.md` / `SKILL.md` / `llms.txt`），已在真实 Three.js 3D 工程中实证 3 分钟内 0 MCP 调用构建验收通过。

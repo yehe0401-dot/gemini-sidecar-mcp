@@ -184,6 +184,14 @@ This repository does **not** bundle any third-party source code or binaries. `in
 
 ---
 
+## Feedback & Community
+
+Have a bug, idea, or custom multi-monitor setup to share?
+- **Questions & Feedback Board**: [GitHub Discussions](https://github.com/yehe0401-dot/gemini-sidecar-mcp/discussions)
+- **Bug Reports & Feature Requests**: [GitHub Issues](https://github.com/yehe0401-dot/gemini-sidecar-mcp/issues/new/choose)
+
+---
+
 ## Related Project
 
 - **[`zero-stall-agent`](https://github.com/yehe0401-dot/zero-stall-agent)** — Drop-in AI agent acceleration protocol (`AGENTS.md`, `CLAUDE.md`, `SKILL.md`, `llms.txt`) to eliminate agent stalls and 90%+ wasted MCP token burn (proven on a real Three.js 3D WebGL app built in <3 mins with 0 MCP calls).
